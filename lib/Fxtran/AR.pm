@@ -21,6 +21,7 @@ use Data::Dumper;
 use File::Spec;
 use File::Type;
 use File::Temp;
+use FileHandle;
 use Cwd;
 
 use strict;
@@ -57,6 +58,35 @@ ERROR:
   die ("Command `@cmd' failed");
 }
 
+sub expandResponseFiles
+{
+  my $args = shift;
+
+  my @argv;
+
+  for my $argv (@$args)
+    {
+      unless ($argv =~ s/^@//o)
+        {
+          push @argv, $argv;
+	  next;
+	}
+
+      my $file = $argv;
+
+      (my $fh = 'FileHandle'->new ("<$file"))
+        or die ("Cannot open <$file");
+
+      chomp for (my @line = <$fh>);
+
+      $fh->close ();
+
+      push @argv, map { split (m/\s+/o, $_) } @line;
+    }
+
+  @$args = @argv;
+}
+
 sub expandObjects
 {
 
@@ -69,6 +99,8 @@ are passed through unchanged. The C<$args> array ref is modified in place.
 =cut
 
   my $args = shift;
+
+  &expandResponseFiles ($args);
 
   my $ft = 'File::Type'->new ();
   
