@@ -95,7 +95,7 @@ in place. Dies if a response file cannot be opened.
 
       $fh->close ();
 
-      push @argv, map { split (m/\s+/o, $_) } @line;
+      push @argv, map { split (' ', $_) } @line;
     }
 
   @$args = @argv;
