@@ -9,6 +9,9 @@ Fxtran::AR
 This module provides the C<expandObjects> function, which processes
 a list of arguments.
 
+Arguments of the form C<@file> (response files) are first replaced by the
+words contained in C<file>.
+
 Arguments with the C<.o> extension may actually be archives (if the C<.o>
 file was created by C<fxtran-f90> with the C<--object-merge-method> option
 set to C<archive>).
@@ -60,6 +63,17 @@ ERROR:
 
 sub expandResponseFiles
 {
+
+=head2 expandResponseFiles
+
+Expand response files: each argument of the form C<@file> is replaced by the
+words read from C<file> (the file content is split on whitespace, so words
+may be separated by spaces or newlines; quoting is not supported). Other
+arguments are passed through unchanged. The C<$args> array ref is modified
+in place. Dies if a response file cannot be opened.
+
+=cut
+
   my $args = shift;
 
   my @argv;
@@ -94,7 +108,8 @@ sub expandObjects
 
 Expand C<.o> arguments that are actually archives (C<application/x-ar>) into
 their individual object files. Non-archive C<.o> files and non-object arguments
-are passed through unchanged. The C<$args> array ref is modified in place.
+are passed through unchanged. Response files (C<@file>) are expanded first,
+using C<expandResponseFiles>. The C<$args> array ref is modified in place.
 
 =cut
 
