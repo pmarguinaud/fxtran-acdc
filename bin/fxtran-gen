@@ -14,7 +14,7 @@ or (generation module defaults to C<Fxtran::Generate>):
 
 =head1 DESCRIPTION
 
-C<fxtran-gen> is a C<click> frontend to C<Fxtran::Generate> and other generation modules. It
+C<fxtran-gen> is a C<Getopt::Click> frontend to C<Fxtran::Generate> and other generation modules. It
 is invoked by C<fxtran-f90> to transform FORTRAN source code.
 
 The first argument of fxtran-gen is the name of the generation module (this should be 
@@ -25,7 +25,7 @@ See C<Fxtran::Generate> for the details of methods and options accepted by C<fxt
 
 =head1 SEE ALSO
 
-L<click>, L<Fxtran::Generate>, L<fxtran-f90>
+L<Getopt::Click>, L<Fxtran::Generate>, L<fxtran-f90>
 
 =head1 AUTHOR
 

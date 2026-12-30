@@ -18,6 +18,11 @@ content did not change.
 Run an external command, save the command to a file
 if debug mode is enabled.
 
+## getIncludesAndMacros
+
+Hook for `Getopt::Click`: extract `-I` and `-D` options from the command line and
+store them in the `I` and `D` options.
+
 ## loadModule
 
 Load a Perl module dynamically. The purpose 

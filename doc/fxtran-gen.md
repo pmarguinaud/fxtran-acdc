@@ -12,7 +12,7 @@ or (generation module defaults to `Fxtran::Generate`):
 
 # DESCRIPTION
 
-`fxtran-gen` is a `click` frontend to `Fxtran::Generate` and other generation modules. It
+`fxtran-gen` is a `Getopt::Click` frontend to `Fxtran::Generate` and other generation modules. It
 is invoked by `fxtran-f90` to transform FORTRAN source code.
 
 The first argument of fxtran-gen is the name of the generation module (this should be 
@@ -23,7 +23,7 @@ See `Fxtran::Generate` for the details of methods and options accepted by `fxtra
 
 # SEE ALSO
 
-[click](click.md), [Fxtran::Generate](Fxtran%3A%3AGenerate.md), [fxtran-f90](fxtran-f90.md)
+[Getopt::Click](Getopt%3A%3AClick.md), [Fxtran::Generate](Fxtran%3A%3AGenerate.md), [fxtran-f90](fxtran-f90.md)
 
 # AUTHOR
 

@@ -165,13 +165,14 @@ EOF
     else
       {
         use Fxtran::Util;
+        use Getopt::Click ();
         &Fxtran::Util::loadModule ($perl);
-        if ($perl->can ('click') && ($perl ne 'click'))
+        if ($perl->can ('click') && ($perl ne 'Getopt::Click'))
           {
-            my @method = 'click'->getMethodList ($perl);
+            my @method = 'Getopt::Click'->getMethodList ($perl);
             for my $method (@method)
               {
-                my $help = 'click'->getMethodHelpAsString ($perl, $method);
+                my $help = 'Getopt::Click'->getMethodHelpAsString ($perl, $method);
                 $click{$method} = "```\n$help```\n";
               }
           }

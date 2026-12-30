@@ -37,17 +37,17 @@ Finalise a transformation by writing the transformed document to the output file
   --merge-interfaces             (FLAG) :                      : Consider that single column interfaces and regular interfaces are in the same include file
   --only-if-newer                (FLAG) :                      : Do not update file if unchanged content
   --openmptoparallel             (FLAG) :                      : Transform OpenMP parallel sections into ACDC parallel sections
-  --parallel-iterator-list       (LIST) : NONE                 : List of iterators for generating parallel sections (add to JLON, JLEV) 
+  --parallel-iterator-list       (LIST) : NONE                 : List of iterators for generating parallel sections (add to JLON, JLEV)
   --pragma                              : OpenACC              : Pragma (OpenACC or OpenMP)
   --redim-arguments              (FLAG) :                      : Transform 1D array arguments to scalars
-  --set-variables                       : NONE                 : Apply variables values and simplify the code
+  --set-variables                (HASH) : NONE                 : Apply variables values and simplify the code
   --stack-method                 (FLAG) :                      : Use stack method instead of macros
   --stack84                      (FLAG) :                      : Use separate stacks for data types of sizes 4 and 8
   --style                               : NONE                 : Source code style (default: guess from file contents)
   --suffix-semiimplicit                 : _SINGLEBLOCK         : Suffix for semi-implicit  routines
   --tmp                                 : .                    : Temporary directory for processing
   --value-attribute              (FLAG) :                      : Add VALUE attribute to scalar intrinsic arguments
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -84,7 +84,7 @@ See [Fxtran::SemiImplicit](Fxtran%3A%3ASemiImplicit.md) for more details.
   --process-interfaces           (FLAG) :                      : Transform interfaces into single column interfaces (used for MODI MESONH files)
   --process-pointers             (FLAG) :                      : Process pointers (change them to CRAY pointers)
   --redim-arguments              (FLAG) :                      : Transform 1D array arguments to scalars
-  --set-variables                       : NONE                 : Apply variables values and simplify the code
+  --set-variables                (HASH) : NONE                 : Apply variables values and simplify the code
   --stack-method                 (FLAG) :                      : Use stack method instead of macros
   --stack84                      (FLAG) :                      : Use separate stacks for data types of sizes 4 and 8
   --style                               : NONE                 : Source code style (default: guess from file contents)
@@ -94,7 +94,7 @@ See [Fxtran::SemiImplicit](Fxtran%3A%3ASemiImplicit.md) for more details.
   --use-bit-repro-intrinsics     (FLAG) :                      : Use bit reproducible intrinsics
   --use-bit-repro-parens         (FLAG) :                      : Make sure additions are executed in the right order
   --value-attribute              (FLAG) :                      : Add VALUE attribute to scalar intrinsic arguments
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -130,7 +130,7 @@ See [Fxtran::SingleColumn](Fxtran%3A%3ASingleColumn.md) for more details.
   --merge-interfaces             (FLAG) :                      : Consider that single column interfaces and regular interfaces are in the same include file
   --method-prefix                       : ACDC_                : Prefix for method names
   --only-if-newer                (FLAG) :                      : Do not update file if unchanged content
-  --parallel-iterator-list       (LIST) : NONE                 : List of iterators for generating parallel sections (add to JLON, JLEV) 
+  --parallel-iterator-list       (LIST) : NONE                 : List of iterators for generating parallel sections (add to JLON, JLEV)
   --parallelmethod-section       (FLAG) :                      : Embed parallelmethod information in binary
   --post-parallel                (LIST) : nullify              : Generate code after parallel section
   --pragma                              : OpenACC              : Pragma (OpenACC or OpenMP)
@@ -149,7 +149,7 @@ See [Fxtran::SingleColumn](Fxtran%3A%3ASingleColumn.md) for more details.
   --use-acpy                     (FLAG) :                      : Avoid pointer aliasing using ACPY
   --use-bcpy                     (FLAG) :                      : Avoid pointer aliasing using BCPY
   --use-stack-manyblocks         (FLAG) :                      : Use stack allocation for manyblocks routines
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
   --ydcpg_opts                   (FLAG) :                      : Change KIDIA, KFDIA -> YDCPG_OPTS, YDCPG_BNDS
 
 ```
@@ -191,7 +191,7 @@ See [Fxtran::Pointer::Parallel](Fxtran%3A%3APointer%3A%3AParallel.md) for more d
   --suffix-singleblock                  : _SINGLEBLOCK         : Suffix for single block routines
   --suffix-singlecolumn                 : _OPENACC             : Suffix for generated routines
   --tmp                                 : .                    : Temporary directory for processing
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -216,7 +216,9 @@ See [Fxtran::SingleBlock](Fxtran%3A%3ASingleBlock.md) for more details.
   --cycle                               : 49                   : Cycle
   --dir                                 : .                    : Dump result in this directory
   --drhooktonvtx                 (FLAG) :                      : Change DrHook calls into NVTX calls
-  --fuse-outer-dimension-names          : NONE                 : Fuse outer dimensions
+  --dummy                        (FLAG) :                      : Generate a dummy routine (strip all executable code)
+  --fuse-outer-dimension-names   (HASH) : NONE                 : Fuse outer dimensions
+  --ignore-array-variables       (LIST) : NONE                 : Does not process the mentionned variables as other array variables (used for ZBUDGET in MESONH files)
   --inline-contained             (FLAG) :                      : Inline contained routines
   --inlined                      (LIST) : NONE                 : List of routines to inline
   --max-statements-per-parallel         : NONE                 : Maximum number of statements per parallel section
@@ -225,6 +227,8 @@ See [Fxtran::SingleBlock](Fxtran%3A%3ASingleBlock.md) for more details.
   --only-if-newer                (FLAG) :                      : Do not update file if unchanged content
   --parallel-iterator-list       (LIST) : NONE                 : List of iterators for generating parallel sections (add to JLON, JLEV)
   --pragma                              : OpenACC              : Pragma (OpenACC or OpenMP)
+  --process-interfaces           (FLAG) :                      : Transform interfaces into single column interfaces (used for MODI MESONH files)
+  --reduction-to-loop            (FLAG) :                      : Transform ANY/COUNT/SUM reduction into loops
   --stack-method                 (FLAG) :                      : Use stack method instead of macros
   --stack84                      (FLAG) :                      : Use separate stacks for data types of sizes 4 and 8
   --style                               : NONE                 : Source code style (default: guess from file contents)
@@ -232,7 +236,7 @@ See [Fxtran::SingleBlock](Fxtran%3A%3ASingleBlock.md) for more details.
   --suffix-singlecolumn                 : _OPENACC             : Suffix for generated routines
   --tmp                                 : .                    : Temporary directory for processing
   --use-stack-manyblocks         (FLAG) :                      : Use stack allocation for manyblocks routines
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -262,7 +266,7 @@ See [Fxtran::ManyBlocks](Fxtran%3A%3AManyBlocks.md) for more details.
   --method-prefix                       : ACDC_                : Prefix for method names
   --methods-list                 (LIST) : NONE                 : List of methods (copy, crc64, host, legacy, load, save, size, wipe
   --module-file                         : NONE                 : Use this source file instead of passed .F90 file
-  --module-map                          : NONE                 : Type/module mapping for methods
+  --module-map                   (HASH) : NONE                 : Type/module mapping for methods
   --no-allocate                  (LIST) : NONE                 : Structures that should not be allocated/deallocated
   --numbered-submodules          (FLAG) :                      : Do not generate submodules with full names, use numbers instead
   --only-components                     : NONE                 : Process only these derived type members
@@ -276,7 +280,7 @@ See [Fxtran::ManyBlocks](Fxtran%3A%3AManyBlocks.md) for more details.
   --tmp                                 : .                    : Temporary directory for processing
   --types-constant-dir                  : types-constant       : Directory with constant type information
   --types-fieldapi-dir                  : types-fieldapi       : Directory with Field API type information
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -359,7 +363,7 @@ See `Fxtran::Interface` for more details.
   --tmp                                 : .                    : Temporary directory for processing
   --use-bit-repro-intrinsics     (FLAG) :                      : Use bit reproducible intrinsics
   --use-bit-repro-parens         (FLAG) :                      : Make sure additions are executed in the right order
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -382,7 +386,7 @@ See `Fxtran::BitRepro` for more details.
   --tmp                                 : .                    : Temporary directory for processing
   --types-constant-dir                  : types-constant       : Directory with constant type information
   --types-fieldapi-dir                  : types-fieldapi       : Directory with Field API type information
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -488,7 +492,7 @@ See [Fxtran::TopLevel](Fxtran%3A%3ATopLevel.md) for more details.
   --suffix-semiimplicit                 : _SINGLEBLOCK         : Suffix for semi-implicit  routines
   --switch                              : NONE                 : Set this variable to true if the parallel mode is enabled
   --tmp                                 : .                    : Temporary directory for processing
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -504,7 +508,7 @@ See [Fxtran::TopLevel](Fxtran%3A%3ATopLevel.md) for more details.
   --suffix-spectral                     : _SPECTRAL            : Suffix for semi-spectral routines
   --switch                              : NONE                 : Set this variable to true if the parallel mode is enabled
   --tmp                                 : .                    : Temporary directory for processing
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -523,7 +527,7 @@ See [Fxtran::TopLevel](Fxtran%3A%3ATopLevel.md) for more details.
   --suffix-spectral                     : _SPECTRAL            : Suffix for semi-spectral routines
   --tmp                                 : .                    : Temporary directory for processing
   --user-code                           : NONE                 : User provided routine (FORTRAN file name)
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -541,7 +545,7 @@ See `Fxtran::SingleBlock::Spectral` for more details.
   --inline-contained             (FLAG) :                      : Inline contained routines
   --style                               : NONE                 : Source code style (default: guess from file contents)
   --tmp                                 : .                    : Temporary directory for processing
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 
@@ -559,7 +563,7 @@ Parse a file, inline some routines (optional) and write back the result.
   --pragma                              : OpenACC              : Pragma (OpenACC or OpenMP)
   --style                               : NONE                 : Source code style (default: guess from file contents)
   --tmp                                 : .                    : Temporary directory for processing
-  --write-metadata               (FLAG) :                      : Add metadata to generated files                               
+  --write-metadata               (FLAG) :                      : Add metadata to generated files
 
 ```
 

@@ -37,7 +37,9 @@ use Fxtran::Cycle;
 use Fxtran::Inline;
 use Fxtran::Include;
 
-use click;
+use Getopt::Click;
+
+&clickHook (before => \&Fxtran::Util::getIncludesAndMacros);
 
 sub changeKidiaToYDCPG_OPTS
 {
@@ -132,7 +134,7 @@ my %options= do
   stack-method                    -- Use stack method instead of macros
   style=s                         -- Source code style (default: guess from file contents)
   redim-arguments                 -- Transform 1D array arguments to scalars
-  set-variables=s%                -- Apply variables values and simplify the code
+  set-variables=s%,               -- Apply variables values and simplify the code
   suffix-singlecolumn=s           -- Suffix for generated routines                                                                                -- _OPENACC
   tmp=s                           -- Temporary directory for processing                                                                           -- .
   value-attribute                 -- Add VALUE attribute to scalar intrinsic arguments
@@ -152,7 +154,7 @@ my %options= do
   use-bit-repro-intrinsics        -- Use bit reproducible intrinsics
   suffix-bitrepro=s               -- Suffix for bit-repro routines                                                                                -- _BITREPRO
   max-statements-per-parallel=s   -- Maximum number of statements per parallel section
-  parallel-iterator-list=s@       -- List of iterators for generating parallel sections (add to JLON, JLEV) 
+  parallel-iterator-list=s@,      -- List of iterators for generating parallel sections (add to JLON, JLEV) 
   write-metadata                  -- Add metadata to generated files                               
   suffix-spectral=s               -- Suffix for semi-spectral routines                                                                            --  _SPECTRAL
 EOF
@@ -304,7 +306,7 @@ Finalise a transformation by writing the transformed document to the output file
              max-statements-per-parallel parallel-iterator-list)}
   keep-drhook               -- Keep DrHook
   dummy                     -- Generate a dummy routine (strip all executable code)
-  inlined=s@                -- List of routines to inline
+  inlined=s@,               -- List of routines to inline
   inline-comment            -- Add a comment when inlining a routine
   create-interface          -- Generate an interface file
   openmptoparallel          -- Transform OpenMP parallel sections into ACDC parallel sections
@@ -372,11 +374,11 @@ See L<Fxtran::SemiImplicit> for more details.
              suffix-singlecolumn tmp value-attribute inline-contained checker array-slice-to-address use-bit-repro-intrinsics)}
   keep-drhook                  -- Keep DrHook
   dummy                        -- Generate a dummy routine (strip all executable code)
-  inlined=s@                   -- List of routines to inline
+  inlined=s@,                  -- List of routines to inline
   inline-comment               -- Add a comment when inlining a routine
   create-interface             -- Generate an interface file
   process-interfaces           -- Transform interfaces into single column interfaces (used for MODI MESONH files)
-  no-check-pointers-dims=s@    -- List of pointer variables that should not be checked for their dimensions
+  no-check-pointers-dims=s@,   -- List of pointer variables that should not be checked for their dimensions
   process-pointers             -- Process pointers (change them to CRAY pointers)
   suffix-singlecolumn-called=s -- Suffix for singlecolumn routines called by routine being processed
   use-bit-repro-parens         -- Make sure additions are executed in the right order
@@ -467,13 +469,13 @@ See L<Fxtran::SingleColumn> for more details.
              max-statements-per-parallel parallel-iterator-list)}
   base                            -- Base directory for file lookup
   contiguous-pointers             -- Add CONTIGUOUS attribute to pointer accessors
-  files=s@                        -- List of files to be looked at for inlining
+  files=s@,                       -- List of files to be looked at for inlining
   gpumemstat                      -- Add calls to GPUMEMSTAT
-  inlined=s@                      -- List of routines to inline
+  inlined=s@,                     -- List of routines to inline
   inline-contained                -- Inline CONTAINed routines
-  post-parallel=s@                -- Generate code after parallel section                                                                  --  nullify
-  skip-arrays=s@                  -- Arrays not to be processed                                                                            --  PGFL,PGFLT1,PGMVT1,PGPSDT2D
-  types-fieldapi-non-blocked=s@   -- Non-blocked data types (without NPROMA)                                                               --  CPG_SL1F_TYPE,CPG_SL_MASK_TYPE
+  post-parallel=s@,               -- Generate code after parallel section                                                                  --  nullify
+  skip-arrays=s@,                 -- Arrays not to be processed                                                                            --  PGFL,PGFLT1,PGMVT1,PGPSDT2D
+  types-fieldapi-non-blocked=s@,  -- Non-blocked data types (without NPROMA)                                                               --  CPG_SL1F_TYPE,CPG_SL_MASK_TYPE
   use-acpy                        -- Avoid pointer aliasing using ACPY
   use-bcpy                        -- Avoid pointer aliasing using BCPY
   parallelmethod-section          -- Embed parallelmethod information in binary
@@ -563,10 +565,10 @@ See L<Fxtran::Pointer::Parallel> for more details.
 @options{qw (cycle dir base tmp only-if-newer merge-interfaces pragma stack84 stack-method style 
              suffix-singlecolumn suffix-singleblock checker write-metadata)}
   drhooktonvtx                    -- Change DrHook calls into NVTX calls
-  inlined=s@                      -- List of routines to inline
+  inlined=s@,                     -- List of routines to inline
   openmptoparallel                -- Transform OpenMP parallel sections into ACDC parallel sections
   max-statements-per-parallel=s   -- Maximum number of statements per parallel section
-  parallel-iterator-list=s@       -- List of iterators for generating parallel sections (add to JLON, JLEV)
+  parallel-iterator-list=s@,      -- List of iterators for generating parallel sections (add to JLON, JLEV)
 EOF
 sub singleblock
 {
@@ -623,14 +625,14 @@ See L<Fxtran::SingleBlock> for more details.
              suffix-singlecolumn suffix-manyblocks checker array-slice-to-address use-stack-manyblocks write-metadata)}
   drhooktonvtx                    -- Change DrHook calls into NVTX calls
   dummy                           -- Generate a dummy routine (strip all executable code)
-  inlined=s@                      -- List of routines to inline
+  inlined=s@,                     -- List of routines to inline
   create-interface                -- Generate an interface file
   process-interfaces              -- Transform interfaces into single column interfaces (used for MODI MESONH files)
-  fuse-outer-dimension-names=s%   -- Fuse outer dimensions
-  not-present-types=s@            -- List of derived types not present on the device
-  ignore-array-variables=s@       -- Does not process the mentionned variables as other array variables (used for ZBUDGET in MESONH files)
+  fuse-outer-dimension-names=s%,  -- Fuse outer dimensions
+  not-present-types=s@,           -- List of derived types not present on the device
+  ignore-array-variables=s@,      -- Does not process the mentionned variables as other array variables (used for ZBUDGET in MESONH files)
   max-statements-per-parallel=s   -- Maximum number of statements per parallel section
-  parallel-iterator-list=s@       -- List of iterators for generating parallel sections (add to JLON, JLEV)
+  parallel-iterator-list=s@,      -- List of iterators for generating parallel sections (add to JLON, JLEV)
   reduction-to-loop               -- Transform ANY/COUNT/SUM reduction into loops
 EOF
 sub manyblocks
@@ -708,9 +710,9 @@ See L<Fxtran::ManyBlocks> for more details.
 @options{qw (dir pragma tmp types-constant-dir types-fieldapi-dir checker method-prefix write-metadata)}
   field-api                       -- Dump Field API information
   field-api-class=s               -- Field API structure category
-  methods-list=s@                 -- List of methods (copy, crc64, host, legacy, load, save, size, wipe
-  module-map=s%                   -- Type/module mapping for methods
-  no-allocate=s@                  -- Structures that should not be allocated/deallocated
+  methods-list=s@,                -- List of methods (copy, crc64, host, legacy, load, save, size, wipe
+  module-map=s%,                  -- Type/module mapping for methods
+  no-allocate=s@,                 -- Structures that should not be allocated/deallocated
   only-components=s               -- Process only these derived type members
   only-types=s                    -- Process only these derived types
   out                             -- Output file name
@@ -1263,7 +1265,7 @@ sub toplevelsp
 &click (<< "EOF");
 @options{qw (tmp cycle dir write-metadata style inline-contained pragma suffix-spectral)}
   max-statements-per-parallel=s   -- Maximum number of statements per parallel section
-  parallel-iterator-list=s@       -- List of iterators for generating parallel sections (add to JLON, JLEV)
+  parallel-iterator-list=s@,      -- List of iterators for generating parallel sections (add to JLON, JLEV)
   user-code=s                     -- User provided routine (FORTRAN file name)
 EOF
 sub spectral
