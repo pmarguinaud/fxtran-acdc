@@ -25,7 +25,7 @@ use Cwd;
 
 use strict;
 
-use click;
+use Getopt::Click;
 
 use Fxtran;
 use Fxtran::Canonic;
@@ -57,7 +57,7 @@ interface block body.
 
   $fh->close ();
 
-  my @opts = 'click'->hashToCommandLine (method => $method, package => 'Fxtran::Generate', opts => $opts);
+  my @opts = 'Getopt::Click'->hashToCommandLine (method => $method, package => 'Fxtran::Generate', opts => $opts);
 
   my @cmd = ('fxtran-f90', @opts, '--dryrun', '--dir', $tmpdir, '--tmp', '.', '--', 'f90', '-c', $F90);
 

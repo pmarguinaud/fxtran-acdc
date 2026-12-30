@@ -124,6 +124,25 @@ EOF
 
 }
 
+sub getIncludesAndMacros
+{
+
+=head2 getIncludesAndMacros
+
+Hook for C<Getopt::Click>: extract C<-I> and C<-D> options from the command line and
+store them in the C<I> and C<D> options.
+
+=cut
+
+  my ($opts, $argv) = @_;
+
+  for my $x (qw (I D))
+    {
+      $opts->{$x} = [grep { m/^-$x/ } @$argv];
+      @$argv = grep { ! m/^-$x/ } @$argv;
+    }
+}
+
 sub loadModule
 {
 

@@ -149,7 +149,9 @@ use Fxtran::Inline;
 use Fxtran::Finder;
 use Fxtran::Util;
 
-use click;
+use Getopt::Click;
+
+&clickHook (before => \&Fxtran::Util::getIncludesAndMacros);
 
 sub variableDependencies
 {

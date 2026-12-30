@@ -199,6 +199,7 @@ use Fxtran::Util;
 use Fxtran::PATH;
 use Fxtran::AR;
 use Fxtran::Vendor;
+use Getopt::Click ();
 
 sub runACDCMethod
 {
@@ -216,7 +217,7 @@ sub runACDCMethod
       $ACDC =~ s/^(\w+)\s*//o;
       my $method = $1;
      
-      my $hopts = 'click'->getOptionList (package => $opts->{package}, method => $method);
+      my $hopts = 'Getopt::Click'->getOptionList (package => $opts->{package}, method => $method);
      
       my ($ok, @optsfile);
      
@@ -236,7 +237,7 @@ sub runACDCMethod
       my $tmp =  'File::Temp'->newdir (CLEANUP => ! $opts->{debug});
 
       my @cmd = ("fxtran-gen", $opts->{package}, $method, 
-                 'click'->hashToCommandLine (package => $opts->{package}, method => $method, opts => $opts),
+                 'Getopt::Click'->hashToCommandLine (package => $opts->{package}, method => $method, opts => $opts),
                  '--tmp' => "$tmp", @optsfile, @I, $F90);
 
       &Fxtran::Util::runCommand (cmd => \@cmd, %$opts);
@@ -303,7 +304,7 @@ my %opts = ('object-merge-method' => 'link', package => $package, config => $con
 
 &Fxtran::Util::loadModule ($package);
 
-my $hopts = 'click'->getOptionList (package => $package);
+my $hopts = 'Getopt::Click'->getOptionList (package => $package);
 
 my @opts_f = qw (dryrun debug);
 my @opts_s = qw (package method config user-directory-in user-directory-out prefix object-merge-method user-directory-directives);

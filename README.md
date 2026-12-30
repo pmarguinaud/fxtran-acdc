@@ -146,7 +146,7 @@ most sensitive to merge process) :
 
 ## [fxtran-gen ...](./doc/fxtran-gen.md)
 
-`fxtran-gen` is a `click` frontend to `Fxtran::Generate` and other generation modules. It
+`fxtran-gen` is a `Getopt::Click` frontend to `Fxtran::Generate` and other generation modules. It
 is invoked by `fxtran-f90` to transform FORTRAN source code.
 
 The first argument of fxtran-gen is the name of the generation module (this should be 
